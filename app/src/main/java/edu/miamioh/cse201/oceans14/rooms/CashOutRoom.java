@@ -101,11 +101,17 @@ public class CashOutRoom extends Room {
         );
     }
 
-    //TODO fix this to be an actual winstate
-
     private InteractionResult cashOutVictory() {
-        return new InteractionResult( new Dialogue.System("You win"),
+        GameState.addFlag("won_game");
+
+        return new InteractionResult(
+                new Dialogue.List(List.of(
+                        new Dialogue.System("\033[35mCongratulations! Through your your sheer dumb luck you've made enough money to live comfortably\033[0m"),
+                        new Dialogue.System("\033[35mScore: \033[0m" + GameState.getChipCount()),
+                        new Dialogue.System("\033[1mType 'quit' to end the game.\033[0m")
+                )),
                 InteractionTransition.NONE,
-                null);
+                null
+        );
     }
 }
