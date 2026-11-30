@@ -64,7 +64,7 @@ public class GameWorld {
         registerActor(new CasinoGreeter());
         registerActor(new Anthony());
         registerActor(new Chef());
-        registerActor(new Guard());
+        registerActor(new DrunkGuard());
         registerActor(new Teller());
         registerActor(new Dealer());
         registerActor(new Slots());
@@ -120,10 +120,6 @@ public class GameWorld {
                 "drink",
                 "Drink",
                 "A one way ticket to Booztown"));
-        registerItem(new Item(
-                "high_roller_card",
-                "High Roller Card",
-                "You sure you're not compensating for something?"));
         registerItem(new Item("vent_map",
                 "Vent Map",
                 "A detailed map of the casino's ventilation system, including the locations of its security lasers."));
