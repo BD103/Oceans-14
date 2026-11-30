@@ -83,7 +83,6 @@ public class GameWorld {
      * Area where all items are initialized and added to the items map.
      */
     private static void registerItems() {
-        // TODO change descriptions
         registerItem(new Item(
                 "screwdriver",
                 "Screwdriver",

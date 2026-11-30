@@ -18,8 +18,12 @@ public class BigBoss extends Actor {
      */
     @Override
     public String getDescription() {
-        // TODO in the future update for a dynamic description for when he has been poisoned.
-        return "An imposing 6'9\" man who looks like he chews glass for breakfast and kicks orphans for exercise. He is smugly reading about the poor saps who lost it all in the past month.";
+        if (GameState.flagIsActive("boss_poisoned")) {
+            return "The Boss is currently shuddering on the floor. He doesn't look so good. Death by Dino Nuggs";
+        } else {
+            return "An imposing 6'9\" man who looks like he chews glass for breakfast and kicks orphans for exercise. He is smugly reading about the poor saps who lost it all in the past month.";
+        }
+
     }
 
     @Override
