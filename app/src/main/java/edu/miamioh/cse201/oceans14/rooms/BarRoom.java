@@ -84,6 +84,7 @@ public class BarRoom extends Room {
     private InteractionResult lookForDrink() {
         if (!GameState.flagIsActive("has_found_drink")) {
             GameState.addItem("drink");
+            GameState.addFlag("has_found_drink");
             return new InteractionResult(
                     new Dialogue.System("You found a \033[1mdrink\033[0m. It's five o'clock somewhere..."),
                     InteractionTransition.NONE,
