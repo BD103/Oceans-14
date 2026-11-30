@@ -156,6 +156,7 @@ public class GameWorld {
         registerFlag("playing_blackjack");
         registerFlag("cannot_double_down");
         registerFlag("has_found_drink");
+        registerFlag("won_game");
     }
 
     // Registration Methods
