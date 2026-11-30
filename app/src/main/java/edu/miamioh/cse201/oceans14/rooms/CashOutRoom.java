@@ -37,6 +37,10 @@ public class CashOutRoom extends Room {
         actions.add(new ActionOption("go_to_vault_checkpoint", "Head into the vault checkpoint"));
         actions.add(new ActionOption("go_to_casino", "Head into the casino"));
 
+        if(GameState.getChipCount() >= 5000000) {
+            actions.add(new ActionOption("cash_out_winnings", "Cash out your immense winnings!"));
+        }
+
         return List.copyOf(actions);
     }
 
@@ -66,6 +70,7 @@ public class CashOutRoom extends Room {
         return switch (actionID) {
             case "go_to_casino" -> goToCasino();
             case "go_to_vault_checkpoint" -> goToVaultCheckpoint();
+            case "cash_out_winnings" -> cashOutVictory();
             // Detect action IDs that are available but lack an implementation.
             default -> throw new IllegalStateException(
                     "A valid action does not exist in the performAction for " + this.getID() +
@@ -94,5 +99,13 @@ public class CashOutRoom extends Room {
                 InteractionTransition.CHANGE_ROOM,
                 GameWorld.getRoom("checkpoint_room")
         );
+    }
+
+    //TODO fix this to be an actual winstate
+
+    private InteractionResult cashOutVictory() {
+        return new InteractionResult( new Dialogue.System("You win"),
+                InteractionTransition.NONE,
+                null);
     }
 }

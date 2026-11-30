@@ -4,6 +4,7 @@ import edu.miamioh.cse201.oceans14.engine.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Blackjack extends Actor {
     public Blackjack() { super( "blackjack", "Blackjack");}
@@ -44,6 +45,22 @@ public class Blackjack extends Actor {
 
         if (GameState.getChipCount() >= 500 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
             actions.add(new ActionOption("bet_500", "Sit down and bet five hundred chips"));
+        }
+
+        if (GameState.getChipCount() >= 1000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_1000", "Sit down and bet five hundred chips"));
+        }
+
+        if (GameState.getChipCount() >= 10000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_10000", "Sit down and bet five hundred chips"));
+        }
+
+        if (GameState.getChipCount() >= 100000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_100000", "Sit down and bet five hundred chips"));
+        }
+
+        if (GameState.getChipCount() >= 1000000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_1000000", "Sit down and bet five hundred chips"));
         }
 
         if (GameState.flagIsActive("playing_blackjack")) {
@@ -97,6 +114,10 @@ public class Blackjack extends Actor {
             case "bet_100" -> bet100();
             case "bet_250" -> bet250();
             case "bet_500" -> bet500();
+            case "bet_1000" -> bet1000();
+            case "bet_10000" -> bet10000();
+            case "bet_100000" -> bet100000();
+            case "bet_1000000" -> bet1000000();
             case "hit" -> hit();
             case "stay" -> stay();
             case "double_down" -> doubleDown();
@@ -128,6 +149,10 @@ public class Blackjack extends Actor {
     private InteractionResult bet100() { return startHand(100); }
     private InteractionResult bet250() { return startHand(250); }
     private InteractionResult bet500() { return startHand(500); }
+    private InteractionResult bet1000() { return startHand(1000); }
+    private InteractionResult bet10000() { return startHand(10000); }
+    private InteractionResult bet100000() { return startHand(100000); }
+    private InteractionResult bet1000000() { return startHand(1000000); }
 
     private InteractionResult startHand(int amount) {
         bet = amount;
