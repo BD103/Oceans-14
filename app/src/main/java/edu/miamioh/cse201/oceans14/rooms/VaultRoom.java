@@ -81,7 +81,7 @@ public class VaultRoom extends Room {
 
         return new InteractionResult(
                 new Dialogue.List(List.of(
-                        new Dialogue.System("\033[35mYou won, congratulations!\033[0m"),
+                        new Dialogue.System("\033[35mCongratulations! Through your cunning and wit you managed to sneak, steal, and lie your way into a fortune. You have won!\033[0m"),
                         new Dialogue.System("\033[1mType 'quit' to end the game.\033[0m")
                 )),
                 InteractionTransition.NONE,
