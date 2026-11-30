@@ -33,7 +33,7 @@ public class BarRoom extends Room {
 
         //Area for always present interactions
         actions.add(new ActionOption("look_for_drink", "Look around the bar for a drink"));
-        actions.add(new ActionOption("talk_to_guard", "Talk to the guard"));
+        actions.add(new ActionOption("talk_to_drunk_guard", "Talk to the drunk guard"));
         actions.add(new ActionOption("enter_kitchen", "Head into the kitchen"));
         actions.add(new ActionOption("enter_casino", "Head into the casino"));
 
@@ -61,9 +61,10 @@ public class BarRoom extends Room {
 
         return switch (actionID) {
             case "look_for_drink" -> lookForDrink();
-            case "talk_to_guard" -> talkToGuard();
+            case "talk_to_drunk_guard" -> talkToDrunkGuard();
             case "enter_kitchen" -> enterKitchen();
             case "enter_casino" -> enterCasino();
+
             // Detect action IDs that are available but lack an implementation.
             default -> throw new IllegalStateException(
                     "A valid action does not exist in the performAction for " + this.getID() +
@@ -79,6 +80,7 @@ public class BarRoom extends Room {
     private InteractionResult lookForDrink() {
         if (!GameState.flagIsActive("has_found_drink")) {
             GameState.addItem("drink");
+            GameState.addFlag("has_found_drink");
             return new InteractionResult(
                     new Dialogue.System("You found a \033[1mdrink\033[0m. It's five o'clock somewhere..."),
                     InteractionTransition.NONE,
@@ -97,11 +99,11 @@ public class BarRoom extends Room {
      * Lets the player talk to the Guard
      * @return The interactionResult with appropriate dialogue
      */
-    private InteractionResult talkToGuard() {
+    private InteractionResult talkToDrunkGuard() {
         return new InteractionResult(
                 new Dialogue.System("Maybe that guard knows something..."),
                 InteractionTransition.PUSH,
-                GameWorld.getActor("guard")
+                GameWorld.getActor("drunk_guard")
         );
     }
 
