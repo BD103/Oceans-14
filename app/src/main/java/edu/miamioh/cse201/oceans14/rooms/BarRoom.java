@@ -33,7 +33,7 @@ public class BarRoom extends Room {
 
         //Area for always present interactions
         actions.add(new ActionOption("look_for_drink", "Look around the bar for a drink"));
-        actions.add(new ActionOption("talk_to_guard", "Talk to the guard"));
+        actions.add(new ActionOption("talk_to_drunk_guard", "Talk to the drunk guard"));
         actions.add(new ActionOption("go_to_kitchen", "Head into the kitchen"));
         actions.add(new ActionOption("go_to_casino", "Head into the casino"));
 
@@ -66,7 +66,7 @@ public class BarRoom extends Room {
         //TODO add to the switch statement with action ID's and the function names
         return switch (actionID) {
             case "look_for_drink" -> lookForDrink();
-            case "talk_to_guard" -> talkToGuard();
+            case "talk_to_drunk_guard" -> talkToDrunkGuard();
             case "go_to_kitchen" -> goToKitchen();
             case "go_to_casino" -> goToCasino();
             // Detect action IDs that are available but lack an implementation.
@@ -102,11 +102,11 @@ public class BarRoom extends Room {
      * Lets the player talk to the Guard
      * @return The interactionResult with appropriate dialogue
      */
-    private InteractionResult talkToGuard() {
+    private InteractionResult talkToDrunkGuard() {
         return new InteractionResult(
                 new Dialogue.System("Maybe that guard knows something..."),
                 InteractionTransition.PUSH,
-                GameWorld.getActor("guard")
+                GameWorld.getActor("drunk_guard")
         );
     }
 

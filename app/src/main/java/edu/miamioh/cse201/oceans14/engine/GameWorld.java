@@ -64,7 +64,7 @@ public class GameWorld {
         registerActor(new CasinoGreeter());
         registerActor(new Anthony());
         registerActor(new Chef());
-        registerActor(new Guard());
+        registerActor(new DrunkGuard());
         registerActor(new Teller());
         registerActor(new Dealer());
         registerActor(new Slots());

@@ -5,10 +5,10 @@ import edu.miamioh.cse201.oceans14.engine.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Guard extends Actor {
+public class DrunkGuard extends Actor {
 
-    public Guard() {
-        super("guard", "Guard");
+    public DrunkGuard() {
+        super("drunk_guard", "Drunk Guard");
     }
 
     /**
