@@ -108,7 +108,7 @@ public class HotelLobbyRoom extends Room {
      */
     private InteractionResult pickpocketCustomer() {
         // TODO change to be reflective of the economy we use
-        GameState.addChips(500);
+        GameState.addChips(100);
         GameState.addFlag("pickpocketed_hotel_guest");
         return new InteractionResult(
             new Dialogue.System("You walk up to a sharply dressed older man and compliment his hat, all while you \033[1mpilfer some chips\033[0m from his back pocket."),
