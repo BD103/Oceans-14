@@ -110,12 +110,19 @@ public class BarRoom extends Room {
      * @return The interactionResult room change to kitchen
      */
     private InteractionResult enterKitchen() {
-        // TODO: need to check for level 1 disguise
-        return new InteractionResult(
-                new Dialogue.System("You head into the kitchen..."),
-                InteractionTransition.CHANGE_ROOM,
-                GameWorld.getRoom("kitchen_room")
-        );
+        if (GameState.hasItem("level_one_disguise")) {
+            return new InteractionResult(
+                    new Dialogue.System("You head into the kitchen..."),
+                    InteractionTransition.CHANGE_ROOM,
+                    GameWorld.getRoom("kitchen_room")
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("You move towards the kitchen, but the bartender stops you. Staff members only, it appears..."),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
     }
 
     /**
