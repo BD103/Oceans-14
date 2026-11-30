@@ -87,31 +87,31 @@ public class GameWorld {
         registerItem(new Item(
                 "screwdriver",
                 "Screwdriver",
-                "SCREWDRIVER DESCRIPTIVE TEXT HERE"));
+                "The DEWALT MAX FIT 6-way Multi-bit screwdriver is designed for maximum fit in fasteners and reduces the potential for stripped screws. The 6-way design allows for ... ."));
         registerItem(new Item(
                 "staff_room_keycard",
                 "Staff Keycard",
-                "STAFF KEYCARD DESCRIPTIVE TEXT HERE"));
+                "A black keycard with the greeters name \"Jeremiah\""));
         registerItem(new Item(
                 "level_one_disguise",
                 "Staff Disguise",
-                "LEVEL ONE DISGUISE DESCRIPTIVE TEXT HERE"));
+                "A simple waiters outfit, the pants are a bit flattering."));
         registerItem(new Item(
                 "level_two_disguise",
                 "Guard Disguise",
-                "LEVEL TWO DISGUISE DESCRIPTIVE TEXT HERE"));
+                "A high level guard outfit, the pants are not flattering."));
         registerItem(new Item(
                 "boss_food",
                 "Boss's food",
-                "BOSS'S FOOD DESCRIPTIVE TEXT HERE"));
+                "A professional dinner, Dino Nuggies plus Mac and Cheese."));
         registerItem(new Item(
                 "chef_permission",
                 "Chef Permission Note",
-                "CHEF PERMISSION NOTE DESCRIPTIVE TEXT HERE"));
+                "A quick note saying that the boss's dinner was made with love <3."));
         registerItem(new Item(
                 "maintenance_key",
                 "Maintenance Room Key",
-                "MAINTENANCE ROOM KEY DESCRIPTIVE TEXT HERE"));
+                "A slightly chipped key with a bit of rust."));
         registerItem(new Item(
                 "screwdriver_checkout_note",
                 "Checkout Note",
