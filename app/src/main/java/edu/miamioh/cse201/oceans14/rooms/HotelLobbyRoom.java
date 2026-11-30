@@ -39,7 +39,7 @@ public class HotelLobbyRoom extends Room {
         actions.add(new ActionOption("grab_food_from_buffet", "Grab Breakfast"));
         actions.add(new ActionOption("read_newspaper", "Read the Newspaper"));
 
-        if (!GameState.flagIsActive("pickpocketed_hotel_guest")) {
+        if (GameState.getChipCount() == 0) {
             actions.add(new ActionOption("pickpocket_customer", "Pickpocket a Customer"));
         }
 
