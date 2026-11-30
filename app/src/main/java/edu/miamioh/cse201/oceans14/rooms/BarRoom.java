@@ -34,8 +34,8 @@ public class BarRoom extends Room {
         //Area for always present interactions
         actions.add(new ActionOption("look_for_drink", "Look around the bar for a drink"));
         actions.add(new ActionOption("talk_to_drunk_guard", "Talk to the drunk guard"));
-        actions.add(new ActionOption("go_to_kitchen", "Head into the kitchen"));
-        actions.add(new ActionOption("go_to_casino", "Head into the casino"));
+        actions.add(new ActionOption("enter_kitchen", "Head into the kitchen"));
+        actions.add(new ActionOption("enter_casino", "Head into the casino"));
 
         return List.copyOf(actions);
     }
@@ -59,16 +59,12 @@ public class BarRoom extends Room {
             );
         }
 
-        // This switch statement matches the action ID to the appropriate function
-        // The convention for writing these functions is to use underscores in the ID and
-        // camel case for the corresponding function.
-        // Ex. enter_casino -> enterCasino()
-        //TODO add to the switch statement with action ID's and the function names
         return switch (actionID) {
             case "look_for_drink" -> lookForDrink();
             case "talk_to_drunk_guard" -> talkToDrunkGuard();
-            case "go_to_kitchen" -> goToKitchen();
-            case "go_to_casino" -> goToCasino();
+            case "enter_kitchen" -> enterKitchen();
+            case "enter_casino" -> enterCasino();
+
             // Detect action IDs that are available but lack an implementation.
             default -> throw new IllegalStateException(
                     "A valid action does not exist in the performAction for " + this.getID() +
@@ -115,20 +111,27 @@ public class BarRoom extends Room {
      * Lets the player go to kitchen from bar
      * @return The interactionResult room change to kitchen
      */
-    private InteractionResult goToKitchen() {
-        // TODO: need to check for level 1 disguise
-        return new InteractionResult(
-                new Dialogue.System("You head into the kitchen..."),
-                InteractionTransition.CHANGE_ROOM,
-                GameWorld.getRoom("kitchen_room")
-        );
+    private InteractionResult enterKitchen() {
+        if (GameState.hasItem("level_one_disguise")) {
+            return new InteractionResult(
+                    new Dialogue.System("You head into the kitchen..."),
+                    InteractionTransition.CHANGE_ROOM,
+                    GameWorld.getRoom("kitchen_room")
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("You move towards the kitchen, but the bartender stops you. Staff members only, it appears..."),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
     }
 
     /**
      * Lets the player go to casino from bar
      * @return The interactionResult room change to casino
      */
-    private InteractionResult goToCasino() {
+    private InteractionResult enterCasino() {
         return new InteractionResult(
                 new Dialogue.System("You head into the casino..."),
                 InteractionTransition.CHANGE_ROOM,
