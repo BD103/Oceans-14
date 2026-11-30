@@ -223,29 +223,91 @@ public class Blackjack extends Actor {
         int dealer = handToInt(dealerHand);
         int player = handToInt(playerHand);
 
-        if (dealer > 21 || player > dealer) {
-            GameState.addChips(2 * bet);
-            return new InteractionResult(
-                    new Dialogue.System("Well done, you win! Player: " + handToString(playerHand)
-                            + " Dealer: " + handToString(dealerHand)),
-                    InteractionTransition.NONE,
-                    null
-            );
-        } else if (player == dealer) {
-            GameState.addChips(bet);
-            return new InteractionResult(
-                    new Dialogue.System("Push, you get your bet back. Dealer: " + handToString(dealerHand)
-                            + " Player: " + handToString(playerHand)),
-                    InteractionTransition.NONE,
-                    null
-            );
+        if (!GameState.hasItem("lucky_rock")) {
+            if (dealer > 21 || player > dealer) {
+                GameState.addChips(2 * bet);
+                return new InteractionResult(
+                        new Dialogue.System("Well done, you win! Player: " + handToString(playerHand)
+                                + " Dealer: " + handToString(dealerHand)),
+                        InteractionTransition.NONE,
+                        null
+                );
+            } else if (player == dealer) {
+                GameState.addChips(bet);
+                return new InteractionResult(
+                        new Dialogue.System("Push, you get your bet back. Dealer: " + handToString(dealerHand)
+                                + " Player: " + handToString(playerHand)),
+                        InteractionTransition.NONE,
+                        null
+                );
+            } else {
+                return new InteractionResult(
+                        new Dialogue.System("Unfortunate, dealer wins. Dealer: " + handToString(dealerHand)
+                                + " Player: " + handToString(playerHand)),
+                        InteractionTransition.NONE,
+                        null
+                );
+            }
         } else {
-            return new InteractionResult(
-                    new Dialogue.System("Unfortunate, dealer wins. Dealer: " + handToString(dealerHand)
-                            + " Player: " + handToString(playerHand)),
-                    InteractionTransition.NONE,
-                    null
-            );
+
+            Random rng = new Random();
+            int coinflip = rng.nextInt(2);
+
+            if (coinflip == 0) {
+                if (dealer > 21 || player > dealer) {
+                    GameState.addChips(2 * bet);
+                    return new InteractionResult(
+                            new Dialogue.System("Well done, you win! Player: " + handToString(playerHand)
+                                    + " Dealer: " + handToString(dealerHand)),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                } else if (player == dealer) {
+                    GameState.addChips(bet);
+                    return new InteractionResult(
+                            new Dialogue.System("Push, you get your bet back. Dealer: " + handToString(dealerHand)
+                                    + " Player: " + handToString(playerHand)),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                } else {
+                    return new InteractionResult(
+                            new Dialogue.System("Unfortunate, dealer wins. Dealer: " + handToString(dealerHand)
+                                    + " Player: " + handToString(playerHand)),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                }
+            } else {
+                if (dealer > 21 || player > dealer) {
+                    GameState.addChips(10 * bet);
+                    return new InteractionResult(
+                            new Dialogue.System("Well done, you win! Player: " + handToString(playerHand)
+                                    + " Dealer: " + handToString(dealerHand)
+                                    + "Oddly, the dealer gives you way too many chips, weird"),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                } else if (player == dealer) {
+                    GameState.addChips(5 * bet);
+                    return new InteractionResult(
+                            new Dialogue.System("Push, you get your bet back. Dealer: " + handToString(dealerHand)
+                                    + " Player: " + handToString(playerHand)
+                                    + "Oddly, the dealer gives you way too many chips, weird"),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                } else {
+                    GameState.addChips(bet);
+                    return new InteractionResult(
+                            new Dialogue.System("Unfortunate, dealer wins. Dealer: " + handToString(dealerHand)
+                                    + " Player: " + handToString(playerHand)
+                                    + "Oddly, the dealer gives you chips despite losing, weird"),
+                            InteractionTransition.NONE,
+                            null
+                    );
+                }
+            }
         }
     }
 
