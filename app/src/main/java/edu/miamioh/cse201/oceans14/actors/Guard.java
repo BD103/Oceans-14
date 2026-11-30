@@ -32,7 +32,7 @@ public class Guard extends Actor {
         actions.add(new ActionOption("ask_for_pass", "Ask him for the password"));
 
         // Area for conditional Interactions
-        if (!GameState.hasItem("high_roller_card")) {
+        if (!GameState.hasItem("high_rollers_card")) {
             actions.add(new ActionOption("buy_high_roller", "Buy high rollers card for 100 chips"));
         }
         // Only offer function two if player has debug_item TODO delete me
@@ -122,7 +122,7 @@ public class Guard extends Actor {
     private InteractionResult buyHighRoller() {
         if (GameState.getChipCount() >= 100) {
             GameState.removeChips(100);
-            GameState.addItem("high_roller_card");
+            GameState.addItem("high_rollers_card");
             return new InteractionResult(
                     new Dialogue.System("Here you go pal... now i can pay alimony..."),
                     InteractionTransition.NONE,
