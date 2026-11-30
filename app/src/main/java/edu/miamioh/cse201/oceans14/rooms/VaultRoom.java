@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VaultRoom extends Room {
-
     public VaultRoom() {
         super("vault_room", "The Vault");
     }
@@ -23,7 +22,6 @@ public class VaultRoom extends Room {
      */
     @Override
     public String getDescription() {
-        // TODO Replace the description Text
         return "A vault filled to the brim with cash, gold, and rare collectible figures!";
     }
 
@@ -34,9 +32,13 @@ public class VaultRoom extends Room {
      */
     @Override
     public List<ActionOption> getAvailableActions() {
-        return List.of(
-                new ActionOption("rob_and_loot", "Rob and Loot the Vault")
-        );
+        if (GameState.flagIsActive("won_game")) {
+            return List.of();
+        } else {
+            return List.of(
+                    new ActionOption("rob_and_loot", "Rob and Loot the Vault")
+            );
+        }
     }
 
     /**
@@ -75,6 +77,15 @@ public class VaultRoom extends Room {
      * @return never returns because the game ends with an error.
      */
     private InteractionResult robAndLoot() {
-        throw new IllegalAccessError("\033[35mYou won, congratulations!\033[0m");
+        GameState.addFlag("won_game");
+
+        return new InteractionResult(
+                new Dialogue.List(List.of(
+                        new Dialogue.System("\033[35mYou won, congratulations!\033[0m"),
+                        new Dialogue.System("\033[1mType 'quit' to end the game.\033[0m")
+                )),
+                InteractionTransition.NONE,
+                null
+        );
     }
 }
