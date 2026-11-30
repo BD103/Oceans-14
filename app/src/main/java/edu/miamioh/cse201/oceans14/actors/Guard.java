@@ -7,7 +7,6 @@ import java.util.List;
 
 public class Guard extends Actor {
 
-    // TODO update constructor
     public Guard() {
         super("guard", "Guard");
     }
@@ -19,11 +18,9 @@ public class Guard extends Actor {
      */
     @Override
     public String getDescription() {
-        // TODO replace description text
         return "A casino security guard... yeah he's been divorced before... he's also hammered";
     }
 
-    // TODO update getAvailableActions
     @Override
     public List<ActionOption> getAvailableActions() {
         List<ActionOption> actions = new ArrayList<>();
@@ -34,10 +31,6 @@ public class Guard extends Actor {
         // Area for conditional Interactions
         if (!GameState.hasItem("high_rollers_card")) {
             actions.add(new ActionOption("buy_high_roller", "Buy high rollers card for 100 chips"));
-        }
-        // Only offer function two if player has debug_item TODO delete me
-        if (GameState.hasItem("debug_item")) {
-            actions.add(new ActionOption("function_name_two", "Function Description Two"));
         }
 
         // End conversation
@@ -65,15 +58,9 @@ public class Guard extends Actor {
             );
         }
 
-        // This switch statement matches the action ID to the appropriate function
-        // The convention for writing these functions is to use underscores in the ID and
-        // camel case for the corresponding function.
-        // Ex. end_conversation -> endConversation()
-        // TODO update perform action
         return switch (actionID) {
             case "ask_for_pass" -> askForPass();
             case "buy_high_roller" -> buyHighRoller();
-            case "function_name_two" -> functionNameTwo();
 
             // End the conversation always exists
             case "end_conversation" -> endConversation();
@@ -120,11 +107,10 @@ public class Guard extends Actor {
      * @return The appropriate dialogue based on the status of the drink
      */
     private InteractionResult buyHighRoller() {
-        if (GameState.getChipCount() >= 100) {
-            GameState.removeChips(100);
+        if (GameState.removeChips(100)) {
             GameState.addItem("high_rollers_card");
             return new InteractionResult(
-                    new Dialogue.System("Here you go pal... now i can pay alimony..."),
+                    new Dialogue.System("Here you go pal... now I can pay alimony..."),
                     InteractionTransition.NONE,
                     null
             );
@@ -138,33 +124,15 @@ public class Guard extends Actor {
     }
 
     /**
-     * Do the function
-     * @return The interactionResult telling GameEngine to do the function
-     */
-    private InteractionResult functionNameTwo() {
-        return new InteractionResult(
-                // TODO change dialogue message / type
-                new Dialogue.Actor(this.getName(), "This is an actor message for " + this.getID()),
-                // TODO Make sure the InteractionTransition is correct
-                InteractionTransition.CHANGE_ROOM,
-                // TODO make sure we point to the right room / actor
-                null
-        );
-    }
-
-    /**
      * Ends the conversation
      *
      * @return a POP result returning to the previous interaction
      */
     private InteractionResult endConversation() {
-        // TODO update end convo text
         return new InteractionResult(
                 new Dialogue.System("Seeeeee ya"),
                 InteractionTransition.POP,
                 null
         );
     }
-
-
 }
