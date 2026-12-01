@@ -31,17 +31,21 @@ public class CashOutRoom extends Room {
      */
     @Override
     public List<ActionOption> getAvailableActions() {
-        List<ActionOption> actions = new ArrayList<>();
+        if (GameState.flagIsActive("won_game")) {
+            return List.of();
+        } else {
+            List<ActionOption> actions = new ArrayList<>();
 
-        //Area for always present interactions
-        actions.add(new ActionOption("go_to_vault_checkpoint", "Head into the vault checkpoint"));
-        actions.add(new ActionOption("go_to_casino", "Head into the casino"));
+            //Area for always present interactions
+            actions.add(new ActionOption("go_to_vault_checkpoint", "Head into the vault checkpoint"));
+            actions.add(new ActionOption("go_to_casino", "Head into the casino"));
 
-        if(GameState.getChipCount() >= 5000000) {
-            actions.add(new ActionOption("cash_out_winnings", "Cash out your immense winnings!"));
+            if(GameState.getChipCount() >= 5000000) {
+                actions.add(new ActionOption("cash_out_winnings", "Cash out your immense winnings!"));
+            }
+
+            return actions;
         }
-
-        return List.copyOf(actions);
     }
 
     /**
@@ -106,7 +110,7 @@ public class CashOutRoom extends Room {
 
         return new InteractionResult(
                 new Dialogue.List(List.of(
-                        new Dialogue.System("\033[35mCongratulations! Through your your sheer dumb luck you've made enough money to live comfortably\033[0m"),
+                        new Dialogue.System("\033[35mCongratulations! Through your sheer dumb luck you've made enough money to live comfortably!\033[0m"),
                         new Dialogue.System("\033[35mScore: \033[0m" + GameState.getChipCount()),
                         new Dialogue.System("\033[1mType 'quit' to end the game.\033[0m")
                 )),

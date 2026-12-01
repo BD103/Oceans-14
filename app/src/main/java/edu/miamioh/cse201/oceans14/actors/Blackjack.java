@@ -48,19 +48,19 @@ public class Blackjack extends Actor {
         }
 
         if (GameState.getChipCount() >= 1000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
-            actions.add(new ActionOption("bet_1000", "Sit down and bet five hundred chips"));
+            actions.add(new ActionOption("bet_1000", "Sit down and bet one thousand chips"));
         }
 
         if (GameState.getChipCount() >= 10000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
-            actions.add(new ActionOption("bet_10000", "Sit down and bet five hundred chips"));
+            actions.add(new ActionOption("bet_10000", "Sit down and bet ten thousand chips"));
         }
 
         if (GameState.getChipCount() >= 100000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
-            actions.add(new ActionOption("bet_100000", "Sit down and bet five hundred chips"));
+            actions.add(new ActionOption("bet_100000", "Sit down and bet one hundred thousand chips"));
         }
 
         if (GameState.getChipCount() >= 1000000 && !GameState.flagIsActive("playing_blackjack") && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
-            actions.add(new ActionOption("bet_1000000", "Sit down and bet five hundred chips"));
+            actions.add(new ActionOption("bet_1000000", "Sit down and bet one million chips"));
         }
 
         if (GameState.flagIsActive("playing_blackjack")) {

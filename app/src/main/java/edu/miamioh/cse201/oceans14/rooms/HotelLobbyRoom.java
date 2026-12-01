@@ -107,7 +107,6 @@ public class HotelLobbyRoom extends Room {
      * @return an InteractionResult describing the theft with no transition.
      */
     private InteractionResult pickpocketCustomer() {
-        // TODO change to be reflective of the economy we use
         GameState.addChips(100);
         GameState.addFlag("pickpocketed_hotel_guest");
         return new InteractionResult(
