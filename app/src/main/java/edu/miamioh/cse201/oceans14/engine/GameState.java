@@ -10,7 +10,7 @@ public class GameState {
 
     // TODO alter these to be in line with the game design.
     // Starting values for the game.
-    private static final int STARTING_CHIPS = 500;
+    private static final int STARTING_CHIPS = 100;
     private static final String STARTING_ROOM = "entrance_room";
 
     // Current game state

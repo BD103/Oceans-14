@@ -31,13 +31,21 @@ public class CashOutRoom extends Room {
      */
     @Override
     public List<ActionOption> getAvailableActions() {
-        List<ActionOption> actions = new ArrayList<>();
+        if (GameState.flagIsActive("won_game")) {
+            return List.of();
+        } else {
+            List<ActionOption> actions = new ArrayList<>();
 
-        //Area for always present interactions
-        actions.add(new ActionOption("go_to_vault_checkpoint", "Head into the vault checkpoint"));
-        actions.add(new ActionOption("go_to_casino", "Head into the casino"));
+            //Area for always present interactions
+            actions.add(new ActionOption("go_to_vault_checkpoint", "Head into the vault checkpoint"));
+            actions.add(new ActionOption("go_to_casino", "Head into the casino"));
 
-        return List.copyOf(actions);
+            if(GameState.getChipCount() >= 5000000) {
+                actions.add(new ActionOption("cash_out_winnings", "Cash out your immense winnings!"));
+            }
+
+            return actions;
+        }
     }
 
     /**
@@ -66,6 +74,7 @@ public class CashOutRoom extends Room {
         return switch (actionID) {
             case "go_to_casino" -> goToCasino();
             case "go_to_vault_checkpoint" -> goToVaultCheckpoint();
+            case "cash_out_winnings" -> cashOutVictory();
             // Detect action IDs that are available but lack an implementation.
             default -> throw new IllegalStateException(
                     "A valid action does not exist in the performAction for " + this.getID() +
@@ -93,6 +102,20 @@ public class CashOutRoom extends Room {
                 new Dialogue.System("You head into the vault..."),
                 InteractionTransition.CHANGE_ROOM,
                 GameWorld.getRoom("checkpoint_room")
+        );
+    }
+
+    private InteractionResult cashOutVictory() {
+        GameState.addFlag("won_game");
+
+        return new InteractionResult(
+                new Dialogue.List(List.of(
+                        new Dialogue.System("\033[35mCongratulations! Through your sheer dumb luck you've made enough money to live comfortably!\033[0m"),
+                        new Dialogue.System("\033[35mScore: \033[0m" + GameState.getChipCount()),
+                        new Dialogue.System("\033[1mType 'quit' to end the game.\033[0m")
+                )),
+                InteractionTransition.NONE,
+                null
         );
     }
 }

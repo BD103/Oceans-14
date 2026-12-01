@@ -39,7 +39,7 @@ public class HotelLobbyRoom extends Room {
         actions.add(new ActionOption("grab_food_from_buffet", "Grab Breakfast"));
         actions.add(new ActionOption("read_newspaper", "Read the Newspaper"));
 
-        if (!GameState.flagIsActive("pickpocketed_hotel_guest")) {
+        if (GameState.getChipCount() == 0) {
             actions.add(new ActionOption("pickpocket_customer", "Pickpocket a Customer"));
         }
 
@@ -107,8 +107,7 @@ public class HotelLobbyRoom extends Room {
      * @return an InteractionResult describing the theft with no transition.
      */
     private InteractionResult pickpocketCustomer() {
-        // TODO change to be reflective of the economy we use
-        GameState.addChips(500);
+        GameState.addChips(100);
         GameState.addFlag("pickpocketed_hotel_guest");
         return new InteractionResult(
             new Dialogue.System("You walk up to a sharply dressed older man and compliment his hat, all while you \033[1mpilfer some chips\033[0m from his back pocket."),

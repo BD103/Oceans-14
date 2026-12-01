@@ -26,7 +26,7 @@ public class Slots extends Actor{
         // 5, 25 50 are low rollers
         // In the high rollers you can bet 100, 250 and 500
         if (GameState.getChipCount() >= 10) {
-           actions.add(new ActionOption("bet_10", "Play the slots for ten chips"));
+            actions.add(new ActionOption("bet_10", "Play the slots for ten chips"));
         }
         if (GameState.getChipCount() >= 25) {
             actions.add(new ActionOption("bet_25", "Play the slots for twenty-five chips"));
@@ -42,6 +42,18 @@ public class Slots extends Actor{
         }
         if (GameState.getChipCount() >= 500 && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
             actions.add(new ActionOption("bet_500", "Play the slots for five hundred chips"));
+        }
+        if (GameState.getChipCount() >= 1000 && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_1000", "Play the slots for one thousand chips"));
+        }
+        if (GameState.getChipCount() >= 10000 && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_10000", "Play the slots for ten thousand chips"));
+        }
+        if (GameState.getChipCount() >= 100000 && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_100000", "Play the slots for one hundred thousand chips"));
+        }
+        if (GameState.getChipCount() >= 1000000 && (GameState.getCurrentRoomID().equals("high_rollers_room"))) {
+            actions.add(new ActionOption("bet_1000000", "Play the slots for one million chips"));
         }
 
         // End conversation
@@ -68,6 +80,8 @@ public class Slots extends Actor{
             );
         }
 
+        int luck = GameState.hasItem("lucky_rock") ? 25 : 0;
+
 
         // This switch statement matches the action ID to the appropriate function
         // The convention for writing these functions is to use underscores in the ID and
@@ -75,12 +89,16 @@ public class Slots extends Actor{
         // Ex. end_conversation -> endConversation()
         return switch (actionID) {
             case "check_out_machines" -> checkOutMachines();
-            case "bet_10" -> bet10();
-            case "bet_25" -> bet25();
-            case "bet_50" -> bet50();
-            case "bet_100" -> bet100();
-            case "bet_250" -> bet250();
-            case "bet_500" -> bet500();
+            case "bet_10" -> bet10(luck);
+            case "bet_25" -> bet25(luck);
+            case "bet_50" -> bet50(luck);
+            case "bet_100" -> bet100(luck);
+            case "bet_250" -> bet250(luck);
+            case "bet_500" -> bet500(luck);
+            case "bet_1000" -> bet1000(luck);
+            case "bet_10000" -> bet10000(luck);
+            case "bet_100000" -> bet100000(luck);
+            case "bet_1000000" -> bet1000000(luck);
             case "end_conversation" -> endConversation();
             // Detect action IDs that are available but lack an implementation.
             default -> throw new IllegalStateException(
@@ -98,8 +116,11 @@ public class Slots extends Actor{
 
     Random rng = new Random();
 
-    private InteractionResult bet10() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet10(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 10;
         GameState.removeChips(bet);
         if (randInt == 100){
@@ -139,8 +160,11 @@ public class Slots extends Actor{
         }
     }
 
-    private InteractionResult bet25() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet25(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 25;
         GameState.removeChips(bet);
         if (randInt == 100){
@@ -180,8 +204,11 @@ public class Slots extends Actor{
         }
     }
 
-    private InteractionResult bet50() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet50(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 50;
         GameState.removeChips(bet);
         if (randInt == 100){
@@ -221,8 +248,11 @@ public class Slots extends Actor{
         }
     }
 
-    private InteractionResult bet100() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet100(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 100;
         GameState.removeChips(bet);
         if (randInt == 100){
@@ -262,8 +292,11 @@ public class Slots extends Actor{
         }
     }
 
-    private InteractionResult bet250() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet250(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 250;
         GameState.removeChips(bet);
         if (randInt == 100){
@@ -303,9 +336,188 @@ public class Slots extends Actor{
         }
     }
 
-    private InteractionResult bet500() {
-        int randInt = rng.nextInt(100) + 1;
+    private InteractionResult bet500(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
         int bet = 500;
+        GameState.removeChips(bet);
+        if (randInt == 100){
+            GameState.addChips(bet * 10);
+            return new InteractionResult(
+                    new Dialogue.System("You win it big!! ten times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 90) {
+            GameState.addChips(bet * 5);
+            return new InteractionResult(
+                    new Dialogue.System("You win a bunch! five times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 50) {
+            GameState.addChips(bet * 2);
+            return new InteractionResult(
+                    new Dialogue.System("Nice! you double your bet!"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 25) {
+            GameState.addChips(bet);
+            return new InteractionResult(
+                    new Dialogue.System("You don't win a single chip, don't lose any either"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("Rats! you lose your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
+    }
+
+    private InteractionResult bet1000(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
+        int bet = 1000;
+        GameState.removeChips(bet);
+        if (randInt == 100){
+            GameState.addChips(bet * 10);
+            return new InteractionResult(
+                    new Dialogue.System("You win it big!! ten times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 90) {
+            GameState.addChips(bet * 5);
+            return new InteractionResult(
+                    new Dialogue.System("You win a bunch! five times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 50) {
+            GameState.addChips(bet * 2);
+            return new InteractionResult(
+                    new Dialogue.System("Nice! you double your bet!"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 25) {
+            GameState.addChips(bet);
+            return new InteractionResult(
+                    new Dialogue.System("You don't win a single chip, don't lose any either"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("Rats! you lose your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
+    }
+
+    private InteractionResult bet10000(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
+        int bet = 10000;
+        GameState.removeChips(bet);
+        if (randInt == 100){
+            GameState.addChips(bet * 10);
+            return new InteractionResult(
+                    new Dialogue.System("You win it big!! ten times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 90) {
+            GameState.addChips(bet * 5);
+            return new InteractionResult(
+                    new Dialogue.System("You win a bunch! five times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 50) {
+            GameState.addChips(bet * 2);
+            return new InteractionResult(
+                    new Dialogue.System("Nice! you double your bet!"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 25) {
+            GameState.addChips(bet);
+            return new InteractionResult(
+                    new Dialogue.System("You don't win a single chip, don't lose any either"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("Rats! you lose your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
+    }
+
+    private InteractionResult bet100000(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
+        int bet = 100000;
+        GameState.removeChips(bet);
+        if (randInt == 100){
+            GameState.addChips(bet * 10);
+            return new InteractionResult(
+                    new Dialogue.System("You win it big!! ten times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 90) {
+            GameState.addChips(bet * 5);
+            return new InteractionResult(
+                    new Dialogue.System("You win a bunch! five times your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 50) {
+            GameState.addChips(bet * 2);
+            return new InteractionResult(
+                    new Dialogue.System("Nice! you double your bet!"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else if (randInt > 25) {
+            GameState.addChips(bet);
+            return new InteractionResult(
+                    new Dialogue.System("You don't win a single chip, don't lose any either"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        } else {
+            return new InteractionResult(
+                    new Dialogue.System("Rats! you lose your bet"),
+                    InteractionTransition.NONE,
+                    null
+            );
+        }
+    }
+
+    private InteractionResult bet1000000(int luck) {
+        int randInt = rng.nextInt(100) + 1 + luck;
+        if(randInt >= 100) {
+            randInt = 100;
+        }
+        int bet = 1000000;
         GameState.removeChips(bet);
         if (randInt == 100){
             GameState.addChips(bet * 10);
